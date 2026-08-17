@@ -8,6 +8,9 @@ pub enum ConfigError {
     #[error("[ERR] : redis connection failed: {0}")]
     Redis(#[from] redis::RedisError),
 
+    #[error("[ERR] : redis pool error: {0}")]
+    RedisPool(#[from] deadpool_redis::CreatePoolError),    
+
     #[error("[ERR] : env variable not found: {0}")]
     EnvVar(#[from] std::env::VarError),
 
