@@ -1,15 +1,16 @@
 use sea_orm::{Database,DatabaseConnection,ConnectOptions};
 use std::time::Duration;
 use crate::error::global_error::ConfigError;
+use crate::constants::db::{DEFAULT_CONN_TIMEOUT, DEFAULT_IDLE_TIMEOUT, DEFAULT_POOL_MAX_CONN, DEFAULT_POOL_MIN_CONN, DEFAULT_VERBOSITY_LOGGING};
 
 pub async fn connect(databse_url: &str) -> Result<DatabaseConnection, ConfigError>{
     let mut opt = ConnectOptions::new(databse_url);
     opt
-        .max_connections(10)
-        .min_connections(1)
-        .connect_timeout(Duration::from_secs(5))
-        .idle_timeout(Duration::from_secs(240))
-        .sqlx_logging(true);
+        .max_connections(DEFAULT_POOL_MAX_CONN)
+        .min_connections(DEFAULT_POOL_MIN_CONN)
+        .connect_timeout(Duration::from_secs(DEFAULT_CONN_TIMEOUT))
+        .idle_timeout(Duration::from_secs(DEFAULT_IDLE_TIMEOUT))
+        .sqlx_logging(DEFAULT_VERBOSITY_LOGGING);
     let db = Database::connect(opt).await?;
     Ok(db)
 }
